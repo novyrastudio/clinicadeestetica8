@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Essência Estética — Clínica de Estética Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<style>
+:root{
+  --ivory:#FAF6EE;
+  --ivory-2:#F4EDE1;
+  --sand:#EFE3CF;
+  --stone:#E1D2B6;
+  --ink:#3A342C;
+  --ink-soft:#5C5145;
+  --taupe:#8C8172;
+  --taupe-lt:#B3A996;
+  --terracotta:#BC7F5E;
+  --terracotta-dp:#9C6647;
+  --olive:#7C8265;
+  --olive-dp:#636B4E;
+  --line:rgba(58,52,44,0.16);
+  --line-lt:rgba(58,52,44,0.09);
+  --white:#FFFFFF;
+  --error:#A2432B;
+
+  --font-display:'Cormorant Garamond', Georgia, serif;
+  --font-sans:'Jost', system-ui, sans-serif;
+  --font-body:'Inter', system-ui, sans-serif;
+
+  --edge: clamp(1.25rem, 5vw, 5rem);
+  --max: 1480px;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--ivory);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-weight:400;
+  line-height:1.7;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%;}
+button,input,select,textarea{font-family:inherit;}
+a{color:inherit;}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--edge);}
+.reveal{opacity:0;transform:translateY(30px);}
+
+/* ═══ TYPE UTILITIES ═══ */
+.label{
+  font-family:var(--font-sans);
+  font-size:0.68rem;
+  font-weight:500;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--terracotta-dp);
+  display:flex;align-items:center;gap:0.75rem;
+  margin-bottom:1.5rem;
+}
+.label::before{content:'';width:26px;height:1px;background:var(--terracotta);}
+.label.on-dark{color:var(--sand);}
+.label.on-dark::before{background:var(--sand);}
+.label.center{justify-content:center;}
+.label.center::before{display:none;}
+.display{
+  font-family:var(--font-display);
+  font-weight:500;
+  letter-spacing:0;
+  line-height:1.06;
+  color:var(--ink);
+}
+.display i{font-style:italic;font-weight:500;color:var(--terracotta-dp);}
+.display.inv{color:var(--ivory);}
+.display.inv i{color:var(--sand);}
+.lede{font-size:1rem;color:var(--ink-soft);line-height:1.9;max-width:30rem;font-weight:300;}
+.lede.inv{color:rgba(250,246,238,0.72);}
+hr.thin{border:none;height:1px;background:var(--line);width:100%;}
+
+/* Buttons — quiet, editorial */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:0.75rem;
+  font-family:var(--font-sans);font-size:0.74rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;
+  cursor:pointer;white-space:nowrap;border-radius:2px;
+  transition:background .35s,color .35s,border-color .35s,letter-spacing .35s;
+}
+.btn-fill{background:var(--ink);color:var(--ivory);padding:1.05rem 2.3rem;border:1px solid var(--ink);}
+.btn-fill:hover{background:var(--terracotta-dp);border-color:var(--terracotta-dp);}
+.btn-line{background:transparent;color:var(--ink);padding:1.05rem 2.3rem;border:1px solid var(--line);}
+.btn-line:hover{border-color:var(--ink);}
+.btn-ivory{background:var(--ivory);color:var(--ink);padding:1.05rem 2.3rem;border:1px solid var(--ivory);}
+.btn-ivory:hover{background:var(--terracotta);color:var(--ivory);border-color:var(--terracotta);}
+
+.link-quiet{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  font-family:var(--font-sans);font-size:0.76rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;
+  color:var(--ink);cursor:pointer;position:relative;padding-bottom:0.3rem;
+}
+.link-quiet::after{content:'';position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--terracotta);transform:scaleX(0.3);transform-origin:left;transition:transform .35s;}
+.link-quiet:hover::after{transform:scaleX(1);}
+.link-quiet.inv{color:var(--ivory);}
+
+/* Arch motif — mediterranean architectural cue */
+.arch{
+  border-radius: 480px 480px 0 0 / 140px 140px 0 0;
+  overflow:hidden;
+  position:relative;
+}
+.arch-bottom{
+  border-radius: 0 0 480px 480px / 0 0 140px 140px;
+}
+
+/* ═══ NAVBAR ═══ */
+#navbar{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.65rem var(--edge);
+  background:rgba(250,246,238,0);
+  border-bottom:1px solid transparent;
+  transition:background .4s,border-color .4s,padding .4s;
+}
+#navbar.scrolled{
+  background:rgba(250,246,238,0.94);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  padding:1.1rem var(--edge);
+}
+.nav-logo{
+  font-family:var(--font-display);font-style:italic;font-weight:500;
+  font-size:1.5rem;color:var(--ink);text-decoration:none;
+}
+.nav-logo em{font-style:italic;color:var(--terracotta-dp);}
+.nav-links{display:flex;align-items:center;gap:2.5rem;list-style:none;}
+.nav-links a{
+  text-decoration:none;font-family:var(--font-sans);
+  font-size:0.7rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-soft);
+  position:relative;padding-bottom:0.3rem;transition:color .2s;
+}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--terracotta);transform:scaleX(0);transform-origin:left;transition:transform .25s;}
+.nav-links a:hover::after{transform:scaleX(1);}
+.nav-cta{
+  background:transparent;border:1px solid var(--ink);color:var(--ink);
+  padding:0.7rem 1.4rem;font-family:var(--font-sans);
+  font-size:0.68rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;
+  cursor:pointer;transition:background .25s,color .25s;
+}
+.nav-cta:hover{background:var(--ink);color:var(--ivory);}
+.nav-toggle{display:none;background:none;border:none;color:var(--ink);cursor:pointer;width:26px;height:18px;position:relative;}
+.nav-toggle span{position:absolute;left:0;right:0;height:1px;background:currentColor;transition:transform .3s,opacity .3s;}
+.nav-toggle span:nth-child(1){top:0;}
+.nav-toggle span:nth-child(2){top:8px;}
+.nav-toggle span:nth-child(3){top:16px;}
+.nav-toggle.open span:nth-child(1){transform:translateY(8px) rotate(45deg);}
+.nav-toggle.open span:nth-child(2){opacity:0;}
+.nav-toggle.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg);}
+
+.mobile-nav{
+  position:fixed;inset:0;z-index:99;background:var(--ivory);color:var(--ink);
+  display:flex;flex-direction:column;justify-content:center;gap:1.75rem;padding:2rem var(--edge);
+  transform:translateY(-100%);transition:transform .5s cubic-bezier(.16,1,.3,1);
+}
+.mobile-nav.open{transform:translateY(0);}
+.mobile-nav a{text-decoration:none;color:var(--ink);font-family:var(--font-display);font-size:2.6rem;font-style:italic;font-weight:500;}
+.mobile-nav .btn{margin-top:1rem;align-self:flex-start;}
+
+/* ═══ HERO — editorial boutique ═══ */
+#hero{
+  padding:9rem var(--edge) 0;
+  display:grid;grid-template-columns:0.85fr 1.15fr;
+  gap:clamp(2rem,5vw,5rem);
+  align-items:center;
+  min-height:96vh;
+}
+.hero-copy{display:flex;flex-direction:column;gap:1.6rem;padding-bottom:3rem;}
+.hero-pill{
+  font-family:var(--font-sans);font-size:0.68rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--terracotta-dp);display:flex;align-items:center;gap:0.65rem;opacity:0;
+}
+.hero-pill-dot{width:5px;height:5px;border-radius:50%;background:var(--terracotta);flex-shrink:0;}
+.hero-headline{
+  font-family:var(--font-display);font-weight:500;
+  font-size:clamp(2.6rem,5vw,4.2rem);line-height:1.05;color:var(--ink);opacity:0;
+}
+.hero-headline i{font-style:italic;font-weight:500;color:var(--terracotta-dp);}
+.hero-sub{font-size:0.98rem;color:var(--ink-soft);font-weight:300;max-width:26rem;line-height:1.9;opacity:0;}
+.hero-ctas{display:flex;align-items:center;gap:1.75rem;flex-wrap:wrap;opacity:0;}
+.hero-stats{display:flex;gap:0;margin-top:0.75rem;padding-top:1.6rem;border-top:1px solid var(--line);opacity:0;}
+.hero-stat{display:flex;flex-direction:column;gap:0.3rem;padding-right:2rem;}
+.stat-divider{width:1px;background:var(--line);margin:0 2rem 0 0;}
+.hero-stat-val{font-family:var(--font-display);font-size:1.9rem;font-weight:500;color:var(--ink);line-height:1;}
+.hero-stat-label{font-family:var(--font-sans);font-size:0.62rem;letter-spacing:0.05em;color:var(--taupe);}
+
+.hero-media{position:relative;height:82vh;min-height:520px;}
+.hero-carousel{position:absolute;inset:0;opacity:0;}
+.hero-carousel .arch{position:absolute;inset:0;background:var(--sand);}
+.hero-slide{position:absolute;inset:0;opacity:0;animation:heroCarousel 30s infinite;}
+.hero-slide:nth-child(2){animation-delay:5s;}
+.hero-slide:nth-child(3){animation-delay:10s;}
+.hero-slide:nth-child(4){animation-delay:15s;}
+.hero-slide:nth-child(5){animation-delay:20s;}
+.hero-slide:nth-child(6){animation-delay:25s;}
+.hero-slide img{width:100%;height:100%;object-fit:cover;filter:saturate(0.92) sepia(0.04);transform:scale(1.02);animation:heroKenBurns 30s ease-in-out infinite;}
+@keyframes heroCarousel{0%,13%{opacity:1;}17%,96%{opacity:0;}100%{opacity:1;}}
+@keyframes heroKenBurns{0%{transform:scale(1.02) translate3d(0,0,0);}50%{transform:scale(1.07) translate3d(-1%,-0.6%,0);}100%{transform:scale(1.03) translate3d(0.8%,0.4%,0);}}
+
+.hero-floating-card{
+  position:absolute;z-index:3;background:var(--ivory);border:1px solid var(--line);
+  padding:1.05rem 1.3rem;display:flex;align-items:center;gap:0.9rem;opacity:0;
+  box-shadow:0 18px 48px rgba(58,52,44,0.12);
+}
+.hero-floating-card.card-rating{bottom:1.5rem;left:-1.5rem;}
+.hero-floating-card.card-badge{top:2rem;right:-1.5rem;}
+.hfc-icon{width:36px;height:36px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.hfc-icon svg{width:17px;height:17px;}
+.hfc-label{font-family:var(--font-sans);font-size:0.62rem;color:var(--taupe);letter-spacing:0.03em;}
+.hfc-value{font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--ink);}
+.hfc-stars{color:var(--terracotta);font-size:0.7rem;letter-spacing:0.08em;}
+@media(max-width:1100px){
+  #hero{grid-template-columns:1fr;padding-top:7.5rem;min-height:auto;}
+  .hero-media{height:60vh;order:-1;}
+  .hero-floating-card.card-rating{left:0.75rem;}
+  .hero-floating-card.card-badge{right:0.75rem;}
+}
+
+/* ═══ CREDENTIAL STRIP ═══ */
+#credentials{background:var(--ivory-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.cred-strip{display:flex;flex-wrap:wrap;justify-content:space-between;padding:1.75rem var(--edge);max-width:var(--max);margin:0 auto;gap:1.25rem;}
+.cred-item{display:flex;align-items:center;gap:0.7rem;font-family:var(--font-sans);font-size:0.72rem;letter-spacing:0.04em;color:var(--ink-soft);}
+.cred-item svg{width:16px;height:16px;stroke:var(--terracotta-dp);flex-shrink:0;}
+.cred-item strong{color:var(--ink);font-weight:600;}
+
+/* ═══ WELCOME / MANIFESTO ═══ */
+#welcome{padding:clamp(6rem,11vw,9rem) var(--edge);}
+.welcome-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:4rem;align-items:start;}
+.welcome-num{font-family:var(--font-display);font-style:italic;font-size:5.5rem;color:var(--stone);line-height:1;}
+.welcome-text{font-family:var(--font-display);font-size:clamp(1.7rem,3.2vw,2.5rem);line-height:1.45;color:var(--ink);font-weight:400;}
+.welcome-text b{font-weight:600;font-style:italic;color:var(--terracotta-dp);}
+@media(max-width:900px){.welcome-grid{grid-template-columns:1fr;gap:1.5rem;}}
+
+/* ═══ SECTION SHELL ═══ */
+section{position:relative;}
+.section-y{padding:clamp(5rem,9vw,8rem) var(--edge);}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin-bottom:4.5rem;flex-wrap:wrap;}
+.section-title{font-family:var(--font-display);font-weight:500;font-size:clamp(2.3rem,4.6vw,3.8rem);line-height:1.05;color:var(--ink);}
+.section-title i{font-style:italic;font-weight:500;color:var(--terracotta-dp);}
+.section-title.inv{color:var(--ivory);}
+
+/* ═══ TREATMENTS — boutique menu ═══ */
+#treatments{background:var(--ivory);}
+.menu-intro{max-width:34rem;margin-bottom:4rem;}
+.menu-list{border-top:1px solid var(--line);}
+.menu-row{
+  display:grid;grid-template-columns:4rem 1.1fr 1.6fr;gap:2.5rem;align-items:center;
+  padding:2.4rem 0;border-bottom:1px solid var(--line);cursor:pointer;position:relative;
+}
+.menu-roman{font-family:var(--font-display);font-style:italic;font-size:1.15rem;color:var(--taupe-lt);}
+.menu-name-wrap{display:flex;flex-direction:column;gap:0.4rem;}
+.menu-name{font-family:var(--font-display);font-weight:500;font-size:1.7rem;color:var(--ink);transition:color .3s;}
+.menu-row:hover .menu-name{color:var(--terracotta-dp);}
+.menu-tag{font-family:var(--font-sans);font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--taupe);}
+.menu-desc-wrap{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;}
+.menu-desc{font-size:0.9rem;color:var(--ink-soft);font-weight:300;line-height:1.85;max-width:30rem;}
+.menu-arrow{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .25s,border-color .25s,transform .3s;}
+.menu-arrow svg{width:13px;height:13px;stroke:var(--ink);transition:stroke .25s;}
+.menu-row:hover .menu-arrow{background:var(--ink);border-color:var(--ink);transform:rotate(45deg);}
+.menu-row:hover .menu-arrow svg{stroke:var(--ivory);}
+
+.menu-visual-break{
+  display:grid;grid-template-columns:1fr 1.4fr;gap:3rem;align-items:center;
+  padding:4.5rem 0;
+}
+.menu-visual-break img{width:100%;height:340px;object-fit:cover;}
+.menu-visual-break .mv-text{font-family:var(--font-display);font-style:italic;font-size:clamp(1.5rem,3vw,2.1rem);color:var(--ink);line-height:1.5;}
+@media(max-width:900px){
+  .menu-row{grid-template-columns:2.5rem 1fr;}
+  .menu-desc-wrap{grid-column:1/-1;flex-direction:column;align-items:flex-start;margin-top:0.75rem;}
+  .menu-visual-break{grid-template-columns:1fr;gap:1.5rem;}
+}
+
+/* ═══ FEATURES / WHY US — quiet cards ═══ */
+#features{background:var(--ivory-2);}
+.f-head{max-width:34rem;margin-bottom:4rem;}
+.f-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+.f-card{background:var(--ivory);padding:2.75rem 2.25rem;display:flex;flex-direction:column;min-height:430px;}
+.f-card:nth-child(2){padding-top:5.25rem;}
+.fc-label{font-family:var(--font-sans);font-size:0.62rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--terracotta-dp);margin-bottom:1rem;}
+.fc-title{font-family:var(--font-display);font-size:1.5rem;font-weight:500;color:var(--ink);margin-bottom:0.85rem;line-height:1.2;}
+.fc-desc{font-size:0.85rem;color:var(--ink-soft);font-weight:300;line-height:1.85;margin-bottom:2rem;}
+.fc-content{flex:1;display:flex;flex-direction:column;justify-content:flex-end;}
+
+.shuffler-stack{position:relative;height:140px;}
+.shuffler-card{position:absolute;width:100%;background:var(--ivory-2);border:1px solid var(--line);padding:0.9rem 1.1rem;display:flex;align-items:center;gap:0.85rem;transition:transform .5s cubic-bezier(.34,1.56,.64,1);}
+.shuffler-card:nth-child(1){top:0;z-index:3;}
+.shuffler-card:nth-child(2){top:12px;z-index:2;opacity:0.6;}
+.shuffler-card:nth-child(3){top:24px;z-index:1;opacity:0.32;}
+.sc-dot{width:7px;height:7px;border-radius:50%;background:var(--terracotta);flex-shrink:0;}
+.sc-text{font-size:0.82rem;font-weight:500;color:var(--ink);}
+.sc-sub{font-size:0.7rem;color:var(--taupe);margin-top:0.1rem;}
+
+.telemetry-wrap{background:var(--ink);padding:1.2rem 1.3rem;display:flex;flex-direction:column;gap:0.55rem;}
+.tele-header{display:flex;align-items:center;gap:0.5rem;margin-bottom:0.2rem;}
+.tele-dot{width:6px;height:6px;border-radius:50%;background:var(--terracotta);animation:pulse-dot 1.5s infinite;}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(0.8);}}
+.tele-live{font-family:var(--font-sans);font-size:0.6rem;color:var(--terracotta);letter-spacing:0.12em;text-transform:uppercase;font-weight:500;}
+.tele-line{font-family:'Jost',sans-serif;font-size:0.7rem;color:rgba(250,246,238,0.4);line-height:1.6;}
+.tele-line.active{color:var(--ivory);}
+.tele-cursor{display:inline-block;width:6px;height:12px;background:var(--terracotta);vertical-align:text-bottom;animation:blink 1s step-end infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+
+.scheduler-wrap{display:flex;flex-direction:column;gap:0.8rem;}
+.sched-days{display:grid;grid-template-columns:repeat(7,1fr);gap:0.3rem;}
+.sched-day-label{text-align:center;font-family:var(--font-sans);font-size:0.58rem;font-weight:500;color:var(--taupe);letter-spacing:0.06em;padding-bottom:0.25rem;}
+.sched-day{aspect-ratio:1;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:500;color:var(--taupe);cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .1s;}
+.sched-day.active{background:var(--ink);border-color:var(--ink);color:var(--ivory);}
+.sched-day.hover-state{border-color:var(--terracotta);color:var(--terracotta-dp);}
+.sched-day.press-state{transform:scale(0.92);}
+.sched-save{border:1px solid var(--line);padding:0.7rem 1rem;font-family:var(--font-sans);font-size:0.7rem;font-weight:500;letter-spacing:0.04em;text-transform:uppercase;color:var(--ink);text-align:center;cursor:pointer;transition:background .2s,border-color .2s,color .2s;}
+.sched-save.highlighted{background:var(--terracotta-dp);border-color:var(--terracotta-dp);color:var(--ivory);}
+@media(max-width:900px){.f-grid{grid-template-columns:1fr;}.f-card,.f-card:nth-child(2){padding:2.5rem 2rem;}}
+
+/* ═══ PROTOCOL — "sua jornada" ═══ */
+#protocol{background:var(--ivory);}
+.ritual-path{display:flex;flex-direction:column;margin-top:1rem;}
+.ritual-step{display:grid;grid-template-columns:5rem 1fr;gap:2rem;padding:2.75rem 0;border-top:1px solid var(--line);}
+.ritual-path .ritual-step:last-child{border-bottom:1px solid var(--line);}
+.ritual-num{font-family:var(--font-display);font-style:italic;font-size:2.2rem;color:var(--terracotta-dp);}
+.ritual-body{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;}
+.ritual-title{font-family:var(--font-display);font-size:1.55rem;font-weight:500;color:var(--ink);margin-bottom:0.6rem;}
+.ritual-desc{font-size:0.9rem;color:var(--ink-soft);font-weight:300;line-height:1.9;max-width:30rem;}
+.ritual-img{width:100%;height:150px;object-fit:cover;}
+@media(max-width:900px){.ritual-body{grid-template-columns:1fr;}.ritual-img{order:-1;height:200px;}}
+
+/* ═══ CTA BAND ═══ */
+.editorial-cta{background:var(--ink);padding:clamp(4.5rem,9vw,7rem) var(--edge);position:relative;}
+.editorial-cta .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:2.5rem;flex-wrap:wrap;}
+.cta-title{font-family:var(--font-display);font-weight:500;font-size:clamp(2rem,4.2vw,3.5rem);color:var(--ivory);line-height:1.1;}
+.cta-title i{font-style:italic;font-weight:500;color:var(--terracotta);}
+.cta-sub{font-size:0.92rem;color:rgba(250,246,238,0.6);font-weight:300;max-width:24rem;line-height:1.9;margin-top:1rem;}
+
+/* ═══ GALLERY / BEFORE-AFTER — atelier ═══ */
+#beforeafter{background:var(--ivory-2);}
+.atelier-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:4.5rem;align-items:center;}
+.ba-tabs{display:flex;gap:1.75rem;border-bottom:1px solid var(--line);margin-bottom:2rem;flex-wrap:wrap;}
+.ba-tab{background:none;border:none;padding:0 0 0.9rem;font-family:var(--font-sans);font-size:0.72rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--taupe);cursor:pointer;position:relative;transition:color .2s;}
+.ba-tab::after{content:'';position:absolute;left:0;bottom:-1px;width:100%;height:1px;background:var(--terracotta-dp);transform:scaleX(0);transition:transform .25s;}
+.ba-tab.active{color:var(--ink);}
+.ba-tab.active::after{transform:scaleX(1);}
+.ba-result-list{list-style:none;display:flex;flex-direction:column;}
+.ba-result-list li{display:flex;align-items:baseline;gap:0.85rem;font-size:0.9rem;color:var(--ink-soft);font-weight:300;padding:0.9rem 0;border-bottom:1px solid var(--line);}
+.ba-result-list li::before{content:'—';color:var(--terracotta-dp);flex-shrink:0;}
+.ba-result-list strong{color:var(--ink);font-weight:600;}
+
+.ba-slider-wrap{position:relative;aspect-ratio:980/1250;max-width:460px;margin:0 auto;overflow:hidden;cursor:ew-resize;user-select:none;touch-action:pan-y;border-radius:420px 420px 0 0 / 120px 120px 0 0;}
+.ba-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.ba-img.after{clip-path:inset(0 50% 0 0);}
+.ba-slider-wrap.is-easing .ba-img.after,.ba-slider-wrap.is-easing .ba-divider,.ba-slider-wrap.is-easing .ba-handle{transition:clip-path .28s ease-out,left .28s ease-out;}
+.ba-divider{position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--ivory);z-index:3;pointer-events:none;}
+.ba-handle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:var(--ivory);display:flex;align-items:center;justify-content:center;z-index:4;pointer-events:none;}
+.ba-handle svg{width:16px;height:16px;stroke:var(--ink);fill:none;}
+.ba-label-pill{position:absolute;top:1.25rem;font-family:var(--font-sans);font-size:0.6rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;padding:0.4rem 0.85rem;z-index:3;}
+.ba-before-pill{left:1.25rem;background:rgba(58,52,44,0.55);color:var(--ivory);}
+.ba-after-pill{right:1.25rem;background:var(--terracotta-dp);color:var(--ivory);}
+@media(max-width:900px){.atelier-grid{grid-template-columns:1fr;gap:2.5rem;}}
+
+/* ═══ TESTIMONIALS — voices ═══ */
+#testimonials{background:var(--ivory);}
+.voices-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+.voice-card{background:var(--ivory);padding:2.75rem 2.25rem;display:flex;flex-direction:column;}
+.voice-card:nth-child(2){padding-top:4.75rem;}
+.voice-card:nth-child(5){padding-top:4.75rem;}
+.voice-mark{font-family:var(--font-display);font-style:italic;font-size:2.8rem;color:var(--terracotta);line-height:1;margin-bottom:0.5rem;}
+.voice-stars{color:var(--terracotta-dp);font-size:0.72rem;letter-spacing:0.1em;margin-bottom:1rem;}
+.voice-text{font-family:var(--font-display);font-size:1.18rem;font-style:italic;font-weight:400;color:var(--ink);line-height:1.6;margin-bottom:1.75rem;flex:1;}
+.voice-author{display:flex;align-items:center;gap:0.75rem;border-top:1px solid var(--line);padding-top:1rem;}
+.voice-avatar{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-style:italic;font-size:0.95rem;color:var(--terracotta-dp);flex-shrink:0;}
+.voice-name{font-family:var(--font-sans);font-size:0.8rem;font-weight:500;color:var(--ink);}
+.voice-treatment{font-size:0.68rem;color:var(--taupe);}
+@media(max-width:900px){.voices-grid{grid-template-columns:1fr;}.voice-card:nth-child(2),.voice-card:nth-child(5){padding-top:2.5rem;}}
+
+/* ═══ FAQ ═══ */
+#faq{background:var(--ivory-2);}
+.faq-layout{display:grid;grid-template-columns:0.8fr 1.2fr;gap:5rem;align-items:start;}
+.faq-list{display:flex;flex-direction:column;}
+.faq-item{border-bottom:1px solid var(--line);cursor:pointer;}
+.faq-item:first-child{border-top:1px solid var(--line);}
+.faq-q{padding:1.75rem 0;font-family:var(--font-display);font-size:1.2rem;font-weight:500;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:1.5rem;}
+.faq-toggle{width:27px;height:27px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.05rem;font-weight:300;color:var(--terracotta-dp);transition:transform .3s,background .3s,color .3s,border-color .3s;}
+.faq-item.open .faq-toggle{transform:rotate(45deg);background:var(--ink);color:var(--ivory);border-color:var(--ink);}
+.faq-a{padding:0 0 1.75rem;font-size:0.9rem;color:var(--ink-soft);font-weight:300;line-height:1.9;max-width:36rem;display:none;}
+.faq-item.open .faq-a{display:block;}
+@media(max-width:900px){.faq-layout{grid-template-columns:1fr;gap:2.5rem;}}
+
+/* ═══ FOOTER ═══ */
+footer{background:var(--ink);color:var(--ivory);padding:clamp(4.5rem,8vw,7rem) var(--edge) 2.5rem;}
+.footer-top{display:grid;grid-template-columns:1.7fr 1fr 1fr 1.3fr;gap:3rem;padding-bottom:4rem;border-bottom:1px solid rgba(250,246,238,0.15);}
+.footer-brand{font-family:var(--font-display);font-style:italic;font-size:1.8rem;font-weight:500;margin-bottom:1rem;}
+.footer-brand em{font-style:italic;color:var(--terracotta);}
+.footer-desc{font-size:0.85rem;color:rgba(250,246,238,0.5);font-weight:300;line-height:1.9;max-width:22rem;}
+.footer-col-title{font-family:var(--font-sans);font-size:0.62rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--terracotta);margin-bottom:1.5rem;}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:0.85rem;}
+.footer-links a{text-decoration:none;font-size:0.85rem;color:rgba(250,246,238,0.65);transition:color .2s;}
+.footer-links a:hover{color:var(--ivory);}
+.footer-social{display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1.25rem;}
+.footer-social a{border:1px solid rgba(250,246,238,0.2);color:var(--ivory);padding:0.5rem 0.9rem;text-decoration:none;font-family:var(--font-sans);font-size:0.72rem;font-weight:500;letter-spacing:0.04em;transition:border-color .2s,background .2s;}
+.footer-social a:hover{border-color:var(--terracotta);background:rgba(250,246,238,0.05);}
+.footer-bottom{padding-top:1.75rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;}
+.footer-copy{font-size:0.74rem;color:rgba(250,246,238,0.42);}
+.footer-status{display:flex;align-items:center;gap:0.5rem;font-family:'Jost',sans-serif;font-size:0.62rem;color:rgba(250,246,238,0.42);letter-spacing:0.08em;}
+.status-dot{width:6px;height:6px;border-radius:50%;background:#8FAE7E;animation:pulse-dot 2s infinite;}
+@media(max-width:900px){.footer-top{grid-template-columns:1fr 1fr;}}
+@media(max-width:560px){.footer-top{grid-template-columns:1fr;}.footer-bottom{flex-direction:column;align-items:flex-start;}}
+
+/* ═══ STICKY BAR ═══ */
+#sticky-bar{position:fixed;bottom:0;left:0;right:0;z-index:90;background:var(--ink);color:var(--ivory);padding:1.1rem var(--edge);display:flex;justify-content:space-between;align-items:center;gap:1rem;transform:translateY(100%);transition:transform .45s cubic-bezier(.16,1,.3,1);}
+#sticky-bar.visible{transform:translateY(0);}
+.sticky-text{font-size:0.83rem;color:rgba(250,246,238,0.65);font-weight:300;}
+.sticky-text strong{color:var(--ivory);font-weight:600;}
+#sticky-bar .btn-ivory:hover{background:var(--terracotta);color:var(--ivory);border-color:var(--terracotta);}
+
+/* ═══ WHATSAPP ═══ */
+#wa-btn{position:fixed;bottom:5.5rem;right:1.75rem;z-index:95;width:52px;height:52px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;cursor:pointer;border:none;text-decoration:none;box-shadow:0 8px 24px rgba(58,52,44,0.25);transition:transform .25s;}
+#wa-btn:hover{transform:scale(1.08);}
+#wa-btn svg{width:25px;height:25px;fill:white;}
+
+/* ═══ MODAL — painel lateral imersivo ═══ */
+#modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(58,52,44,0.5);backdrop-filter:blur(3px);display:flex;align-items:stretch;justify-content:flex-end;opacity:0;pointer-events:none;transition:opacity .4s;}
+#modal-overlay.open{opacity:1;pointer-events:all;}
+#modal{
+  background:var(--ivory);
+  width:min(96vw,1000px);
+  height:100vh;height:100dvh;
+  display:grid;grid-template-columns:0.82fr 1.18fr;
+  position:relative;overflow:hidden;
+  transform:translateX(100%);
+  transition:transform .55s cubic-bezier(.16,1,.3,1);
+  box-shadow:-40px 0 90px rgba(58,52,44,0.25);
+}
+#modal-overlay.open #modal{transform:translateX(0);}
+
+.modal-visual{position:relative;height:100%;overflow:hidden;background:var(--ink);}
+.modal-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(0.9);}
+.modal-visual::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(58,52,44,0.35) 0%,rgba(58,52,44,0.15) 40%,rgba(30,26,21,0.85) 100%);}
+.modal-visual-top{position:relative;z-index:2;padding:2.25rem 2rem 0;}
+.modal-visual-brand{font-family:var(--font-display);font-style:italic;font-weight:500;font-size:1.4rem;color:var(--ivory);}
+.modal-visual-brand em{color:var(--sand);}
+.modal-visual-quote{position:relative;z-index:2;padding:2.25rem 2rem 2.5rem;margin-top:auto;font-family:var(--font-display);font-style:italic;font-size:1.55rem;line-height:1.42;color:var(--ivory);max-width:20rem;}
+
+.modal-content{position:relative;overflow-y:auto;display:flex;flex-direction:column;}
+.modal-close{position:absolute;top:1.4rem;right:1.6rem;background:none;border:1px solid var(--line);color:var(--ink-soft);width:32px;height:32px;border-radius:50%;font-size:0.95rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:color .2s,border-color .2s,transform .2s;z-index:10;}
+.modal-close:hover{color:var(--ink);border-color:var(--ink);transform:rotate(90deg);}
+
+.modal-steps-bar{display:flex;align-items:center;gap:0;padding:2.25rem 3rem 0;}
+.modal-step-track{display:flex;align-items:center;gap:0.6rem;}
+.modal-step-ind{width:24px;height:24px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:var(--font-sans);font-size:0.65rem;font-weight:500;color:var(--taupe);transition:background .3s,border-color .3s,color .3s;}
+.modal-step-ind.active{background:var(--terracotta-dp);border-color:var(--terracotta-dp);color:var(--ivory);}
+.modal-step-label{display:flex;flex-direction:column;justify-content:center;}
+.msl-item{font-family:var(--font-sans);font-size:0.66rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--taupe-lt);transition:color .3s;}
+.msl-item.active{color:var(--terracotta-dp);}
+.modal-step-connector{width:2rem;height:1px;background:var(--line);margin:0 0.5rem;}
+
+.modal-body{padding:2.25rem 3rem 2.5rem;flex:1;}
+.modal-title{font-family:var(--font-display);font-size:2.1rem;font-weight:500;color:var(--ink);margin-bottom:0.5rem;line-height:1.1;}
+.modal-title i{font-style:italic;font-weight:500;color:var(--terracotta-dp);}
+.modal-sub{font-size:0.86rem;color:var(--ink-soft);font-weight:300;margin-bottom:2.25rem;}
+
+.service-grid{display:flex;flex-direction:column;border-top:1px solid var(--line);}
+.service-option{background:transparent;border:none;border-bottom:1px solid var(--line);padding:1.15rem 0.25rem;cursor:pointer;display:flex;align-items:center;gap:1rem;transition:background .2s,padding .25s;}
+.service-option:hover{padding-left:0.75rem;background:var(--ivory-2);}
+.service-option.selected{background:rgba(188,127,94,0.08);padding-left:0.75rem;}
+.service-option.selected .service-name{color:var(--terracotta-dp);}
+.service-icon{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.95rem;background:var(--ivory);}
+.service-name{font-family:var(--font-sans);font-size:0.86rem;font-weight:500;color:var(--ink);transition:color .2s;}
+.service-sub{font-size:0.7rem;color:var(--taupe);margin-top:0.1rem;}
+
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin-bottom:1.2rem;}
+.form-group{display:flex;flex-direction:column;gap:0.5rem;}
+.form-label{font-family:var(--font-sans);font-size:0.62rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--taupe);}
+.form-input,.form-select,.form-textarea{width:100%;background:var(--ivory-2);border:1px solid var(--line);border-radius:2px;color:var(--ink);padding:0.85rem 0.9rem;font-family:var(--font-body);font-size:0.9rem;font-weight:400;outline:none;appearance:none;transition:border-color .2s,background .2s;}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--terracotta-dp);background:var(--ivory);}
+.form-select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238C8172'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 0.9rem center;padding-right:1.75rem;}
+.phone-field{display:grid;grid-template-columns:minmax(120px,0.42fr) 1fr;gap:0.65rem;}
+.phone-country{min-width:0;}
+.form-input.is-invalid{border-color:var(--error);}
+.form-error{min-height:1rem;color:var(--error);font-size:0.7rem;line-height:1.4;}
+.form-textarea{resize:vertical;min-height:80px;}
+.form-submit{width:100%;background:var(--ink);color:var(--ivory);border:1px solid var(--ink);border-radius:2px;padding:1.1rem;margin-top:1.5rem;font-family:var(--font-sans);font-size:0.75rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;transition:background .2s,border-color .2s;}
+.form-submit:hover{background:var(--terracotta-dp);border-color:var(--terracotta-dp);}
+.form-note{font-size:0.7rem;color:var(--taupe-lt);text-align:center;margin-top:0.85rem;}
+.btn-modal-next{background:var(--ink);color:var(--ivory);border:1px solid var(--ink);border-radius:2px;padding:0.95rem 2.1rem;margin-top:2rem;font-family:var(--font-sans);font-size:0.75rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;transition:background .2s,border-color .2s;}
+.btn-modal-next:hover{background:var(--terracotta-dp);border-color:var(--terracotta-dp);}
+
+#form-success{text-align:center;padding:4.5rem 3rem;display:none;flex:1;display:none;flex-direction:column;align-items:center;justify-content:center;}
+.success-icon{font-family:var(--font-display);font-style:italic;font-size:2.6rem;color:var(--terracotta-dp);margin-bottom:1.25rem;display:block;}
+#form-success h3{font-family:var(--font-display);font-size:2.2rem;font-style:italic;font-weight:500;color:var(--ink);margin-bottom:0.7rem;}
+#form-success h3 em{color:var(--terracotta-dp);}
+#form-success p{font-size:0.88rem;color:var(--ink-soft);font-weight:300;line-height:1.9;max-width:24rem;margin:0 auto;}
+
+@media(max-width:900px){
+  #modal{grid-template-columns:1fr;height:100vh;height:100dvh;}
+  .modal-visual{display:none;}
+  .modal-steps-bar{padding:1.5rem 1.5rem 0;}
+  .modal-body{padding:1.5rem 1.5rem 2rem;}
+  .modal-content{overflow-y:auto;}
+}
+@media(max-width:420px){
+  .modal-step-connector{width:1rem;}
+  .msl-item{display:none;}
+}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:1100px){
+  .nav-links{display:none;}
+  .nav-toggle{display:block;}
+}
+@media(max-width:640px){
+  .section-y{padding:3.5rem var(--edge);}
+  .section-head{flex-direction:column;align-items:flex-start;gap:1.5rem;}
+  .hero-headline{font-size:clamp(2.3rem,11vw,3rem);}
+  .hero-ctas{flex-direction:column;align-items:stretch;gap:1rem;}
+  .hero-floating-card.card-badge{display:none;}
+  .hero-floating-card.card-rating{left:0;bottom:0.75rem;}
+  .cred-strip{justify-content:flex-start;gap:1rem 1.75rem;}
+  .welcome-num{font-size:3.5rem;}
+  .menu-visual-break{padding:2.5rem 0;}
+  .editorial-cta .wrap{flex-direction:column;align-items:flex-start;}
+  .form-row{grid-template-columns:1fr;}
+  .phone-field{grid-template-columns:1fr;}
+  #sticky-bar{flex-direction:column;align-items:stretch;gap:0.75rem;}
+  #sticky-bar .btn{width:100%;}
+  #wa-btn{right:1rem;bottom:8rem;}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:0.001ms !important;animation-iteration-count:1 !important;scroll-behavior:auto !important;transition-duration:0.001ms !important;}
+  .hero-slide:first-child{opacity:1;}
+}
+</style>
+</head>
+<body>
+
+<script>
+  window.SITE_CONFIG = {
+    brandName: 'Essência',
+    brandAccent: 'Estética',
+    tagline: 'Clínica Boutique de Estética · São Paulo, SP',
+    phoneDisplay: '(27) 99893-8271',
+    phoneTel: '+5527998938271',
+    whatsapp: '5527998938271',
+    email: 'contato@essenciaestetica.com.br',
+    addressLine: 'São Paulo, SP<br>Endereço modelo',
+    hours: 'Seg–Sáb: 9h às 19h',
+    copyrightYear: '2026'
+  };
+
+  function applySiteConfig() {
+    const c = window.SITE_CONFIG;
+    document.querySelectorAll('#brand-nav, #brand-footer').forEach(el => {
+      el.innerHTML = `${c.brandName} <em>${c.brandAccent}</em>`;
+    });
+    const tagline = document.getElementById('brand-tagline');
+    if (tagline) tagline.textContent = c.tagline;
+
+    const phoneEl = document.getElementById('footer-phone');
+    if (phoneEl) { phoneEl.textContent = c.phoneDisplay; phoneEl.href = 'tel:' + c.phoneTel; }
+
+    const emailEl = document.getElementById('footer-email');
+    if (emailEl) { emailEl.textContent = c.email; emailEl.href = 'mailto:' + c.email; }
+
+    const addrEl = document.getElementById('footer-address');
+    if (addrEl) addrEl.innerHTML = c.addressLine;
+
+    const hoursEl = document.getElementById('footer-hours');
+    if (hoursEl) hoursEl.textContent = c.hours;
+
+    const copyEl = document.getElementById('footer-copy');
+    if (copyEl) copyEl.innerHTML = `© ${c.copyrightYear} ${c.brandName} ${c.brandAccent}. Modelo de site. Todos os direitos reservados.`;
+
+    document.title = `${c.brandName} ${c.brandAccent} — Clínica de Estética Premium`;
+  }
+  document.addEventListener('DOMContentLoaded', applySiteConfig);
+</script>
+
+<!-- ─── NAVBAR ─── -->
+<nav id="navbar">
+  <a href="#" class="nav-logo" id="brand-nav">Essência <em>Estética</em></a>
+  <ul class="nav-links">
+    <li><a href="#treatments">Tratamentos</a></li>
+    <li><a href="#beforeafter">Resultados</a></li>
+    <li><a href="#testimonials">Depoimentos</a></li>
+    <li><a href="#faq">Dúvidas</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:1rem;">
+    <button class="nav-cta" onclick="openModal()">Agendar</button>
+    <button class="nav-toggle" id="nav-toggle" onclick="toggleMobileNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ─── MOBILE NAV PANEL ─── -->
+<div class="mobile-nav" id="mobile-nav">
+  <a href="#treatments" onclick="toggleMobileNav()">Tratamentos</a>
+  <a href="#beforeafter" onclick="toggleMobileNav()">Resultados</a>
+  <a href="#testimonials" onclick="toggleMobileNav()">Depoimentos</a>
+  <a href="#faq" onclick="toggleMobileNav()">Dúvidas</a>
+  <button class="btn btn-fill" onclick="toggleMobileNav();openModal()">Agendar Avaliação</button>
+</div>
+
+<!-- ─── HERO — editorial boutique ─── -->
+<section id="hero">
+  <div class="hero-copy">
+    <p class="hero-pill"><span class="hero-pill-dot"></span><span id="brand-tagline">Clínica Boutique de Estética · São Paulo, SP</span></p>
+    <h1 class="hero-headline">Sua pele<br>merece o<br><i>melhor cuidado.</i></h1>
+    <p class="hero-sub">Tratamentos não cirúrgicos de nível médico, pensados para a sua anatomia única. Atendimento particular com especialistas certificados e protocolos aprovados pela Anvisa.</p>
+    <div class="hero-ctas">
+      <button class="btn btn-fill" onclick="openModal()">Agendar Avaliação Gratuita</button>
+      <span class="link-quiet" onclick="document.getElementById('treatments').scrollIntoView({behavior:'smooth'})">Ver Tratamentos <svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="hero-stat-val">98%</span><span class="hero-stat-label">Satisfação</span></div>
+      <div class="stat-divider"></div>
+      <div class="hero-stat"><span class="hero-stat-val">10 mil+</span><span class="hero-stat-label">Procedimentos</span></div>
+      <div class="stat-divider"></div>
+      <div class="hero-stat"><span class="hero-stat-val">12 anos</span><span class="hero-stat-label">De cuidado</span></div>
+    </div>
+  </div>
+
+  <div class="hero-media">
+    <div class="hero-carousel" aria-label="Galeria de tratamentos da clínica">
+      <div class="arch">
+        <div class="hero-slide">
+          <img src="assets/botox-after.jpg" alt="Tratamento facial de luxo na Essência Estética" width="1100" height="1500" fetchpriority="high" decoding="async">
+        </div>
+        <div class="hero-slide">
+          <img src="assets/fillers-after.jpg" alt="Resultado refinado de preenchimento dérmico em ambiente premium" width="1100" height="1500" loading="lazy" decoding="async">
+        </div>
+        <div class="hero-slide">
+          <img src="assets/hydrafacial-after.jpg" alt="Resultado de viço da pele com HydraFacial em clínica de estética" width="1100" height="1500" loading="lazy" decoding="async">
+        </div>
+        <div class="hero-slide">
+          <img src="assets/laser-after.jpg" alt="Resultado de rejuvenescimento a laser em clínica moderna" width="1100" height="1500" loading="lazy" decoding="async">
+        </div>
+        <div class="hero-slide">
+          <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1100&q=70&auto=format&fit=crop" alt="Tratamento facial premium em suíte de estética de luxo" width="1100" height="1500" loading="lazy" decoding="async">
+        </div>
+        <div class="hero-slide">
+          <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=1100&q=70&auto=format&fit=crop" alt="Consulta de skincare e estética médica de alto padrão" width="1100" height="1500" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </div>
+    <div class="hero-floating-card card-rating">
+      <div class="hfc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#BC7F5E" stroke-width="1.6"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+      <div><div class="hfc-label">Avaliações no Google</div><div class="hfc-stars">★★★★★</div><div class="hfc-value">4.9 · 840+ avaliações</div></div>
+    </div>
+    <div class="hero-floating-card card-badge">
+      <div class="hfc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#3A342C" stroke-width="1.6"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg></div>
+      <div><div class="hfc-label">Certificação CFM</div><div class="hfc-value">15+ especialistas</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CREDENTIAL STRIP ─── -->
+<section id="credentials">
+  <div class="cred-strip">
+    <div class="cred-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><span><strong>4.9</strong> no Google</span></div>
+    <div class="cred-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M9 12l2 2 4-4M12 2l3 6h6l-5 5 2 7-6-4-6 4 2-7-5-5h6z"/></svg><span><strong>10.000+</strong> procedimentos</span></div>
+    <div class="cred-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg><span><strong>15+</strong> especialistas</span></div>
+    <div class="cred-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span><strong>12 anos</strong> de excelência</span></div>
+    <div class="cred-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M9 12l2 2 4-4M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9a9 9 0 0117.6-2.7"/></svg><span><strong>100%</strong> protocolos Anvisa</span></div>
+  </div>
+</section>
+
+<!-- ─── WELCOME / MANIFESTO ─── -->
+<section id="welcome">
+  <div class="wrap">
+    <div class="welcome-grid reveal">
+      <span class="welcome-num">I.</span>
+      <p class="welcome-text">Muitas clínicas focam em volume de atendimentos e o máximo de procedimentos por dia. <b>Nós focamos em resultados que fazem você se sentir você mesma outra vez.</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TREATMENTS — boutique menu ─── -->
+<section id="treatments" class="section-y">
+  <div class="wrap">
+    <div class="menu-intro reveal">
+      <p class="label">O Menu — II</p>
+      <h2 class="section-title">Procedimentos<br><i>estéticos</i> avançados</h2>
+    </div>
+
+    <div class="menu-list reveal">
+      <div class="menu-row" onclick="openModal()">
+        <span class="menu-roman">I</span>
+        <div class="menu-name-wrap"><span class="menu-name">Toxina Botulínica</span><span class="menu-tag">Linhas de expressão</span></div>
+        <div class="menu-desc-wrap">
+          <p class="menu-desc">Aplicações de precisão para suavizar linhas de expressão e devolver um aspecto naturalmente descansado ao rosto.</p>
+          <span class="menu-arrow"><svg viewBox="0 0 14 14" fill="none" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor"/></svg></span>
+        </div>
+      </div>
+      <div class="menu-row" onclick="openModal()">
+        <span class="menu-roman">II</span>
+        <div class="menu-name-wrap"><span class="menu-name">Preenchimento Facial</span><span class="menu-tag">Volume e contorno</span></div>
+        <div class="menu-desc-wrap">
+          <p class="menu-desc">Ácido hialurônico para lábios, maçãs do rosto, mandíbula e olheiras. Volume esculpido que parece inteiramente natural.</p>
+          <span class="menu-arrow"><svg viewBox="0 0 14 14" fill="none" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor"/></svg></span>
+        </div>
+      </div>
+      <div class="menu-row" onclick="openModal()">
+        <span class="menu-roman">III</span>
+        <div class="menu-name-wrap"><span class="menu-name">Depilação a Laser</span><span class="menu-tag">Redução permanente</span></div>
+        <div class="menu-desc-wrap">
+          <p class="menu-desc">Laser de nível médico para redução permanente de pelos em todos os tons de pele, com desconforto mínimo e resultados duradouros.</p>
+          <span class="menu-arrow"><svg viewBox="0 0 14 14" fill="none" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor"/></svg></span>
+        </div>
+      </div>
+
+      <div class="menu-visual-break">
+        <img src="assets/hydrafacial-after.jpg" alt="Ambiente da clínica Essência Estética" loading="lazy">
+        <p class="mv-text">"O objetivo é sempre parecer descansada, nunca exagerada — cada protocolo é desenhado sob medida."</p>
+      </div>
+
+      <div class="menu-row" onclick="openModal()">
+        <span class="menu-roman">IV</span>
+        <div class="menu-name-wrap"><span class="menu-name">HydraFacial</span><span class="menu-tag">Viço imediato</span></div>
+        <div class="menu-desc-wrap">
+          <p class="menu-desc">Limpeza profunda, esfoliação e hidratação em uma única sessão. Pele visivelmente luminosa já na primeira aplicação.</p>
+          <span class="menu-arrow"><svg viewBox="0 0 14 14" fill="none" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor"/></svg></span>
+        </div>
+      </div>
+      <div class="menu-row" onclick="openModal()">
+        <span class="menu-roman">V</span>
+        <div class="menu-name-wrap"><span class="menu-name">Rejuvenescimento da Pele</span><span class="menu-tag">Luz e radiofrequência</span></div>
+        <div class="menu-desc-wrap">
+          <p class="menu-desc">Protocolos de luz intensa pulsada, radiofrequência e laser para manchas, vermelhidão e textura — renovando a pele em nível celular.</p>
+          <span class="menu-arrow"><svg viewBox="0 0 14 14" fill="none" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor"/></svg></span>
+        </div>
+      </div>
+      <div class="menu-row" onclick="openModal()">
+        <span class="menu-roman">VI</span>
+        <div class="menu-name-wrap"><span class="menu-name">Contorno Corporal</span><span class="menu-tag">Sem cirurgia</span></div>
+        <div class="menu-desc-wrap">
+          <p class="menu-desc">Redução de gordura localizada e firmeza da pele sem cirurgia, com criolipólise e radiofrequência. Remodelagem sem tempo de recuperação.</p>
+          <span class="menu-arrow"><svg viewBox="0 0 14 14" fill="none" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor"/></svg></span>
+        </div>
+      </div>
+      <div class="menu-row" onclick="openModal()">
+        <span class="menu-roman">VII</span>
+        <div class="menu-name-wrap"><span class="menu-name">Microagulhamento</span><span class="menu-tag">Indução de colágeno</span></div>
+        <div class="menu-desc-wrap">
+          <p class="menu-desc">Terapia de indução de colágeno para reduzir cicatrizes, linhas finas e poros. Potencializado com PRP para renovação acelerada.</p>
+          <span class="menu-arrow"><svg viewBox="0 0 14 14" fill="none" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor"/></svg></span>
+        </div>
+      </div>
+      <div class="menu-row" onclick="openModal()" style="background:var(--ivory-2);">
+        <span class="menu-roman">VIII</span>
+        <div class="menu-name-wrap"><span class="menu-name" style="color:var(--terracotta-dp);">Protocolo Personalizado</span><span class="menu-tag">Sob medida para você</span></div>
+        <div class="menu-desc-wrap">
+          <p class="menu-desc">Não sabe por onde começar? Nossos especialistas montam um plano de tratamento sob medida durante a sua avaliação gratuita.</p>
+          <span class="menu-arrow"><svg viewBox="0 0 14 14" fill="none" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor"/></svg></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FEATURES / WHY US ─── -->
+<section id="features" class="section-y">
+  <div class="wrap">
+    <div class="f-head reveal">
+      <p class="label">Por que a Essência — III</p>
+      <h2 class="section-title">Uma clínica feita<br>com <i>cuidado</i></h2>
+    </div>
+    <div class="f-grid reveal">
+      <div class="f-card">
+        <div class="fc-label">Análise Personalizada</div>
+        <div class="fc-title">Feito para a sua anatomia</div>
+        <div class="fc-desc">Não existem dois rostos iguais. Cada plano é desenhado de acordo com a sua estrutura e os seus objetivos estéticos.</div>
+        <div class="fc-content">
+          <div class="shuffler-stack" id="shuffler">
+            <div class="shuffler-card"><div class="sc-dot"></div><div><div class="sc-text">Análise profunda dos tecidos</div><div class="sc-sub">Mapeamento da estrutura facial</div></div></div>
+            <div class="shuffler-card"><div class="sc-dot" style="background:#3A342C"></div><div><div class="sc-text">Perfil de tipo de pele</div><div class="sc-sub">Tom, textura, elasticidade</div></div></div>
+            <div class="shuffler-card"><div class="sc-dot" style="background:#8C8172"></div><div><div class="sc-text">Alinhamento de objetivos</div><div class="sc-sub">Sua visão, nossa expertise</div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="f-card">
+        <div class="fc-label">Tecnologia de Nível Médico</div>
+        <div class="fc-title">Aprovada pela Anvisa, focada em resultado</div>
+        <div class="fc-desc">Todo equipamento que usamos atende aos mais altos padrões médicos de segurança e eficácia.</div>
+        <div class="fc-content">
+          <div class="telemetry-wrap">
+            <div class="tele-header"><div class="tele-dot"></div><span class="tele-live">Registro do Tratamento ao Vivo</span></div>
+            <div class="tele-line" id="tele-line-0">› Equipamentos aprovados pela Anvisa ativos</div>
+            <div class="tele-line" id="tele-line-1">› Sensor de pele calibrado</div>
+            <div class="tele-line active" id="tele-active">› <span id="tele-text"></span><span class="tele-cursor"></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="f-card">
+        <div class="fc-label">Agendamento Simples</div>
+        <div class="fc-title">Sua agenda, nossa prioridade</div>
+        <div class="fc-desc">Horários flexíveis, vagas na mesma semana e uma coordenadora de atendimento dedicada a cada cliente.</div>
+        <div class="fc-content">
+          <div class="scheduler-wrap">
+            <div class="sched-days" id="scheduler">
+              <div class="sched-day-label">D</div><div class="sched-day-label">S</div><div class="sched-day-label">T</div><div class="sched-day-label">Q</div><div class="sched-day-label">Q</div><div class="sched-day-label">S</div><div class="sched-day-label">S</div>
+              <div class="sched-day">8</div><div class="sched-day">9</div><div class="sched-day">10</div><div class="sched-day">11</div><div class="sched-day">12</div><div class="sched-day">13</div><div class="sched-day">14</div>
+            </div>
+            <div class="sched-save" id="sched-save">Confirmar Horário</div>
+            <div style="font-family:'Jost',sans-serif;font-size:0.66rem;color:var(--taupe);text-align:center;margin-top:0.25rem;">Vagas disponíveis esta semana</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROTOCOL — sua jornada ─── -->
+<section id="protocol" class="section-y">
+  <div class="wrap">
+    <div class="reveal" style="max-width:38rem;">
+      <p class="label">Sua Jornada — IV</p>
+      <h2 class="section-title">Da <i>primeira visita</i><br>a resultados radiantes</h2>
+    </div>
+    <div class="ritual-path reveal">
+      <div class="ritual-step">
+        <span class="ritual-num">I.</span>
+        <div class="ritual-body">
+          <div>
+            <div class="ritual-title">Avaliação Gratuita</div>
+            <div class="ritual-desc">Conheça sua especialista dedicada. Analisamos seu histórico, tipo de pele e objetivos — e montamos um protocolo personalizado. Sem compromisso, sem pressão.</div>
+          </div>
+          <img class="ritual-img" src="assets/botox-before.jpg" alt="Avaliação inicial" loading="lazy">
+        </div>
+      </div>
+      <div class="ritual-step">
+        <span class="ritual-num">II.</span>
+        <div class="ritual-body">
+          <img class="ritual-img" src="assets/fillers-after.jpg" alt="Tratamento personalizado" loading="lazy">
+          <div>
+            <div class="ritual-title">Tratamento Personalizado</div>
+            <div class="ritual-desc">Especialistas certificados executam seu protocolo com tecnologia de nível médico aprovada pela Anvisa. A maioria dos procedimentos leva menos de 60 minutos, sem tempo de recuperação.</div>
+          </div>
+        </div>
+      </div>
+      <div class="ritual-step">
+        <span class="ritual-num">III.</span>
+        <div class="ritual-body">
+          <div>
+            <div class="ritual-title">Acompanhamento e Resultados</div>
+            <div class="ritual-desc">Sua coordenadora de atendimento faz retornos em 7, 30 e 90 dias. Acompanhamos seus resultados, ajustamos quando necessário e construímos uma estratégia de saúde da pele pensada para você.</div>
+          </div>
+          <img class="ritual-img" src="assets/laser-after.jpg" alt="Acompanhamento contínuo" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA BAND 1 ─── -->
+<div class="editorial-cta reveal">
+  <div class="wrap">
+    <div>
+      <p class="cta-title">Sua transformação<br>começa com uma <i>conversa</i></p>
+      <p class="cta-sub">Uma avaliação gratuita e sem compromisso com uma especialista registrada. Venha com dúvidas — saia com clareza.</p>
+    </div>
+    <button class="btn btn-ivory" onclick="openModal()">Agendar Avaliação Gratuita</button>
+  </div>
+</div>
+
+<!-- ─── BEFORE & AFTER — atelier ─── -->
+<section id="beforeafter" class="section-y">
+  <div class="wrap">
+    <div class="atelier-grid">
+      <div class="reveal">
+        <p class="label">Resultados Reais — V</p>
+        <h2 class="section-title">Antes &amp; <i>Depois</i></h2>
+        <p class="lede" style="margin:1rem 0 2rem;">Resultados reais de clientes. Resultados que falam mais alto que promessas.</p>
+        <div class="ba-tabs">
+          <button class="ba-tab active" data-treatment="Botox" onclick="switchBA(this,'Botox')">Botox</button>
+          <button class="ba-tab" data-treatment="Fillers" onclick="switchBA(this,'Fillers')">Preenchimento</button>
+          <button class="ba-tab" data-treatment="HydraFacial" onclick="switchBA(this,'HydraFacial')">HydraFacial</button>
+          <button class="ba-tab" data-treatment="Laser" onclick="switchBA(this,'Laser')">Laser</button>
+        </div>
+        <ul class="ba-result-list" id="ba-results">
+          <li><strong>Resultados naturais</strong> feitos sob medida para sua estrutura facial</li>
+          <li>Tratamento concluído em <strong>menos de 45 minutos</strong></li>
+          <li><strong>Sem tempo de recuperação</strong> — volte às atividades imediatamente</li>
+          <li>Resultados visíveis em <strong>5 a 7 dias</strong></li>
+          <li>Dura de <strong>3 a 6 meses</strong> com a técnica ideal</li>
+        </ul>
+        <button class="btn btn-fill" style="margin-top:2rem;" onclick="openModal()">Quero Resultados Assim</button>
+      </div>
+      <div class="reveal">
+        <div class="ba-slider-wrap" id="ba-slider">
+          <img class="ba-img" src="assets/botox-before.jpg" alt="Antes do tratamento com Botox" width="980" height="1250" loading="lazy" decoding="async">
+          <img class="ba-img after" src="assets/botox-after.jpg" alt="Depois do tratamento com Botox" width="980" height="1250" loading="lazy" decoding="async">
+          <div class="ba-divider" id="ba-divider"></div>
+          <div class="ba-handle" id="ba-handle"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <span class="ba-label-pill ba-before-pill">Antes</span>
+          <span class="ba-label-pill ba-after-pill">Depois</span>
+        </div>
+        <p style="font-family:'Jost',sans-serif;font-size:0.68rem;color:var(--taupe-lt);text-align:center;margin-top:0.85rem;">Arraste para comparar · Resultados podem variar de pessoa para pessoa</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS — voices ─── -->
+<section id="testimonials" class="section-y">
+  <div class="wrap">
+    <div class="reveal" style="margin-bottom:3.5rem;max-width:40rem;">
+      <p class="label">Vozes de Quem Confia — VI</p>
+      <h2 class="section-title">O que nossas clientes <i>dizem</i></h2>
+    </div>
+    <div class="voices-grid reveal">
+      <div class="voice-card">
+        <span class="voice-mark">"</span>
+        <span class="voice-stars">★★★★★</span>
+        <p class="voice-text">Já fui a várias clínicas de estética e nada se compara. A avaliação foi completa, o procedimento foi preciso e o resultado foi exatamente o que eu queria.</p>
+        <div class="voice-author"><div class="voice-avatar">SM</div><div><div class="voice-name">Sabrina M.</div><div class="voice-treatment">Botox e Preenchimento</div></div></div>
+      </div>
+      <div class="voice-card">
+        <span class="voice-mark">"</span>
+        <span class="voice-stars">★★★★★</span>
+        <p class="voice-text">Depois de anos testando produtos sem resultado nenhum, uma sessão de HydraFacial mudou completamente minha pele. Não acreditei na diferença já no dia seguinte.</p>
+        <div class="voice-author"><div class="voice-avatar">JR</div><div><div class="voice-name">Juliana R.</div><div class="voice-treatment">HydraFacial</div></div></div>
+      </div>
+      <div class="voice-card">
+        <span class="voice-mark">"</span>
+        <span class="voice-stars">★★★★★</span>
+        <p class="voice-text">A equipe me deixou super à vontade. Minha especialista explicou cada etapa com muito conhecimento. Já marquei minha próxima sessão.</p>
+        <div class="voice-author"><div class="voice-avatar">KT</div><div><div class="voice-name">Karina T.</div><div class="voice-treatment">Depilação a Laser</div></div></div>
+      </div>
+      <div class="voice-card">
+        <span class="voice-mark">"</span>
+        <span class="voice-stars">★★★★★</span>
+        <p class="voice-text">O microagulhamento com PRP transformou completamente a textura da minha pele. O acompanhamento pós-tratamento é excepcional — uma experiência premium do início ao fim.</p>
+        <div class="voice-author"><div class="voice-avatar">AL</div><div><div class="voice-name">Amanda L.</div><div class="voice-treatment">Microagulhamento + PRP</div></div></div>
+      </div>
+      <div class="voice-card">
+        <span class="voice-mark">"</span>
+        <span class="voice-stars">★★★★★</span>
+        <p class="voice-text">O resultado do contorno corporal superou minhas expectativas. Já dava para notar mudanças na segunda sessão. A clínica é impecável, a equipe é excelente. Vale cada centavo.</p>
+        <div class="voice-author"><div class="voice-avatar">MH</div><div><div class="voice-name">Mônica H.</div><div class="voice-treatment">Contorno Corporal</div></div></div>
+      </div>
+      <div class="voice-card">
+        <span class="voice-mark">"</span>
+        <span class="voice-stars">★★★★★</span>
+        <p class="voice-text">Eu estava insegura com o preenchimento, mas minha especialista me explicou tudo direitinho. O resultado é tão natural que minhas amigas notaram que eu estava diferente, mas não sabiam dizer o quê.</p>
+        <div class="voice-author"><div class="voice-avatar">PT</div><div><div class="voice-name">Patrícia T.</div><div class="voice-treatment">Preenchimento Facial</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FAQ ─── -->
+<section id="faq" class="section-y">
+  <div class="wrap">
+    <div class="faq-layout">
+      <div class="reveal">
+        <p class="label">Dúvidas Frequentes — VII</p>
+        <h2 class="section-title">Tudo o que você<br>precisa <i>saber</i></h2>
+        <p class="lede" style="margin-top:1rem;">Não encontrou sua resposta? Chame no WhatsApp ou agende uma avaliação gratuita.</p>
+        <button class="btn btn-fill" style="margin-top:2rem;" onclick="openModal()">Agendar Avaliação</button>
+      </div>
+      <div class="faq-list reveal">
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">Quanto tempo dura o resultado do Botox? <span class="faq-toggle">+</span></div>
+          <div class="faq-a">O Botox costuma durar de 3 a 6 meses, dependendo da área tratada, da atividade muscular e do metabolismo de cada pessoa. Nas primeiras aplicações o efeito tende a durar mais perto de 3 meses; com o tratamento contínuo, a duração costuma aumentar.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">Existe tempo de recuperação após o preenchimento? <span class="faq-toggle">+</span></div>
+          <div class="faq-a">A maioria das clientes sente apenas uma leve vermelhidão ou inchaço, que desaparece em 24 a 48 horas. Roxinhos podem acontecer, mas não é comum. Recomendamos evitar exercícios intensos e álcool nas 24 horas seguintes.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">Os tratamentos são seguros para todos os tipos de pele? <span class="faq-toggle">+</span></div>
+          <div class="faq-a">Sim. Nossos protocolos de nível médico são pensados e ajustados para todos os tipos e tons de pele. Durante a avaliação, sua especialista faz uma análise completa para definir a abordagem mais segura e eficaz para você.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">Quanto custam os tratamentos? <span class="faq-toggle">+</span></div>
+          <div class="faq-a">O valor varia conforme o tipo de tratamento e a quantidade de produto. O Botox parte de R$ 25 por unidade. O preenchimento começa em R$ 1.200 por seringa. Aceitamos Pix e parcelamos no cartão em até 12x. Sua avaliação é totalmente gratuita e você recebe um orçamento detalhado antes de qualquer procedimento.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">Como funciona a avaliação gratuita? <span class="faq-toggle">+</span></div>
+          <div class="faq-a">A avaliação dura cerca de 30 a 45 minutos. Uma especialista registrada analisa seu histórico de saúde, conversa sobre seus objetivos estéticos, faz uma análise facial e monta um plano de tratamento personalizado — com valores detalhados e sem nenhum compromisso.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">O resultado vai parecer natural? <span class="faq-toggle">+</span></div>
+          <div class="faq-a">Resultado natural é o nosso padrão, não a exceção. Nossas especialistas são treinadas em técnicas avançadas de aplicação e anatomia facial para valorizar a sua estrutura única. O objetivo é sempre parecer descansada, nunca exagerada.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FINAL CTA ─── -->
+<div class="editorial-cta reveal">
+  <div class="wrap">
+    <div>
+      <p class="cta-title">Pronta para investir<br>na sua <i>autoestima?</i></p>
+      <p class="cta-sub">Sua avaliação gratuita é o primeiro passo — sem compromisso, sem pressão, apenas orientação especializada pensada só para você.</p>
+    </div>
+    <button class="btn btn-ivory" onclick="openModal()">Agendar Avaliação Gratuita</button>
+  </div>
+</div>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand" id="brand-footer">Essência <em>Estética</em></div>
+        <p class="footer-desc">Um modelo de site premium para clínicas de estética avançada, pensado para clareza, confiança e conversão.</p>
+      </div>
+      <div>
+        <p class="footer-col-title">Tratamentos</p>
+        <ul class="footer-links">
+          <li><a href="#treatments">Toxina Botulínica</a></li>
+          <li><a href="#treatments">Preenchimento Facial</a></li>
+          <li><a href="#treatments">HydraFacial</a></li>
+          <li><a href="#treatments">Depilação a Laser</a></li>
+          <li><a href="#treatments">Microagulhamento</a></li>
+          <li><a href="#treatments">Contorno Corporal</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Clínica</p>
+        <ul class="footer-links">
+          <li><a href="#">Sobre Nós</a></li>
+          <li><a href="#testimonials">Depoimentos</a></li>
+          <li><a href="#beforeafter">Antes & Depois</a></li>
+          <li><a href="#faq">Dúvidas</a></li>
+          <li><a href="#">Trabalhe Conosco</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Contato</p>
+        <ul class="footer-links">
+          <li><a href="tel:+5527998938271" id="footer-phone">(27) 99893-8271</a></li>
+          <li><a href="mailto:contato@essenciaestetica.com.br" id="footer-email">contato@essenciaestetica.com.br</a></li>
+          <li><a href="#" id="footer-address">São Paulo, SP<br>Endereço modelo</a></li>
+          <li style="margin-top:0.5rem;"><a href="#" id="footer-hours">Seg–Sáb: 9h às 19h</a></li>
+        </ul>
+        <div class="footer-social" aria-label="Redes sociais">
+          <a href="#" aria-label="Instagram">Instagram</a>
+          <a href="#" aria-label="TikTok">TikTok</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy" id="footer-copy">© 2025 Essência Estética. Modelo de site. Todos os direitos reservados.</p>
+      <div class="footer-status"><div class="status-dot"></div>TODOS OS SISTEMAS OPERANTES</div>
+      <p class="footer-copy">Política de Privacidade · Termos de Uso</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── STICKY BAR ─── -->
+<div id="sticky-bar">
+  <p class="sticky-text"><strong>Sua avaliação gratuita está esperando.</strong> Sem nenhum compromisso.</p>
+  <button class="btn btn-ivory" onclick="openModal()">Agendar Agora — É Grátis</button>
+</div>
+
+<!-- ─── WHATSAPP ─── -->
+<a id="wa-btn" href="#" onclick="openWhatsApp(''); return false;" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+    <path d="M16 3C9.373 3 4 8.373 4 15c0 2.385.832 4.584 2.219 6.336L4.5 28l6.832-1.697A12.93 12.93 0 0016 27c6.627 0 12-5.373 12-12S22.627 3 16 3zm0 22a10.93 10.93 0 01-5.582-1.527l-.4-.237-4.054 1.006.997-4.011-.26-.411A10.947 10.947 0 015 15c0-6.065 4.935-11 11-11s11 4.935 11 11-4.935 11-11 11zm6.062-8.254l-1.578-.452a.49.49 0 00-.479.122l-.722.741a.48.48 0 01-.524.107c-.648-.265-2.848-1.448-3.797-3.668a.48.48 0 01.084-.529l.675-.756a.49.49 0 00.085-.494l-.667-1.573a.49.49 0 00-.529-.29c-.487.064-1.87.491-2.297 2.166-.558 2.189 1.045 4.584 3.45 6.449 2.405 1.864 5.058 2.47 6.803 1.657 1.218-.567 1.456-2.137 1.396-2.667a.49.49 0 00-.9-.813z"/>
+  </svg>
+</a>
+
+<!-- ─── CONSULTATION MODAL — painel lateral imersivo ─── -->
+<div id="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal()">
+  <div id="modal">
+    <div class="modal-visual">
+      <img src="assets/hydrafacial-after.jpg" alt="Ambiente da clínica Essência Estética" loading="lazy">
+      <div class="modal-visual-top">
+        <span class="modal-visual-brand">Essência <em>Estética</em></span>
+      </div>
+      <p class="modal-visual-quote">"O objetivo é sempre parecer descansada, nunca exagerada."</p>
+    </div>
+
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+
+      <div class="modal-steps-bar">
+        <div class="modal-step-track">
+          <div class="modal-step-ind active" id="step-ind-0">1</div>
+          <div class="modal-step-label"><span class="msl-item active" id="step-lbl-0">Serviço</span></div>
+        </div>
+        <div class="modal-step-connector"></div>
+        <div class="modal-step-track">
+          <div class="modal-step-ind" id="step-ind-1">2</div>
+          <div class="modal-step-label"><span class="msl-item" id="step-lbl-1">Data</span></div>
+        </div>
+        <div class="modal-step-connector"></div>
+        <div class="modal-step-track">
+          <div class="modal-step-ind" id="step-ind-2">3</div>
+          <div class="modal-step-label"><span class="msl-item" id="step-lbl-2">Contato</span></div>
+        </div>
+      </div>
+
+      <div class="modal-body">
+      <div id="modal-step-0">
+        <h2 class="modal-title">O que vamos <i>tratar?</i></h2>
+        <p class="modal-sub">Escolha o serviço de maior interesse. Vamos personalizar sua avaliação com base nisso.</p>
+        <div class="service-grid" id="service-grid">
+          <div class="service-option" onclick="selectService(this,'Toxina Botulínica')"><div class="service-icon">💉</div><div><div class="service-name">Toxina Botulínica</div><div class="service-sub">Suaviza linhas de expressão</div></div></div>
+          <div class="service-option" onclick="selectService(this,'Preenchimento Facial')"><div class="service-icon">✨</div><div><div class="service-name">Preenchimento Facial</div><div class="service-sub">Volume e contorno</div></div></div>
+          <div class="service-option" onclick="selectService(this,'Depilação a Laser')"><div class="service-icon">⚡</div><div><div class="service-name">Depilação a Laser</div><div class="service-sub">Redução permanente</div></div></div>
+          <div class="service-option" onclick="selectService(this,'HydraFacial')"><div class="service-icon">💧</div><div><div class="service-name">HydraFacial</div><div class="service-sub">Viço e hidratação</div></div></div>
+          <div class="service-option" onclick="selectService(this,'Rejuvenescimento da Pele')"><div class="service-icon">🌟</div><div><div class="service-name">Rejuvenescimento da Pele</div><div class="service-sub">Protocolos de luz e radiofrequência</div></div></div>
+          <div class="service-option" onclick="selectService(this,'Microagulhamento')"><div class="service-icon">🔬</div><div><div class="service-name">Microagulhamento + PRP</div><div class="service-sub">Indução de colágeno</div></div></div>
+          <div class="service-option" onclick="selectService(this,'Contorno Corporal')"><div class="service-icon">🏃</div><div><div class="service-name">Contorno Corporal</div><div class="service-sub">Modelagem sem cirurgia</div></div></div>
+          <div class="service-option" onclick="selectService(this,'Não sei ainda — preciso de orientação')"><div class="service-icon">🧠</div><div><div class="service-name">Ainda não sei</div><div class="service-sub">Preciso de orientação especializada</div></div></div>
+        </div>
+        <button class="btn-modal-next" onclick="goToStep(1)">Continuar →</button>
+      </div>
+
+      <div id="modal-step-1" style="display:none;">
+        <h2 class="modal-title">Escolha um <i>horário</i></h2>
+        <p class="modal-sub">Escolha a data e o horário de sua preferência. Confirmamos em até 2 horas.</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="f-date">Data de Preferência</label>
+            <input class="form-input" type="date" id="f-date" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="f-time">Horário de Preferência</label>
+            <select class="form-select" id="f-time">
+              <option value="" disabled selected>Selecione o horário</option>
+              <option>9h</option><option>10h</option><option>11h</option>
+              <option>12h</option><option>13h</option><option>14h</option>
+              <option>15h</option><option>16h</option><option>17h</option><option>18h</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-modal-next" onclick="goToStep(2)">Continuar →</button>
+      </div>
+
+      <div id="modal-step-2" style="display:none;">
+        <h2 class="modal-title">Quase <i>lá!</i></h2>
+        <p class="modal-sub">Preencha seus dados e confirmamos seu horário na hora.</p>
+        <form id="consult-form" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="f-name">Nome Completo</label>
+              <input class="form-input" type="text" id="f-name" placeholder="Maria Silva" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-age">Idade</label>
+              <input class="form-input" type="number" id="f-age" placeholder="28" min="18" max="99" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="f-email">E-mail</label>
+              <input class="form-input" type="email" id="f-email" placeholder="maria@email.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-phone">Telefone</label>
+              <div class="phone-field">
+                <select class="form-select phone-country" id="f-country" aria-label="Código do país">
+                  <option value="br" selected>Brasil (+55)</option>
+                  <option value="us">EUA (+1)</option>
+                  <option value="es">Espanha (+34)</option>
+                  <option value="uk">Reino Unido (+44)</option>
+                </select>
+                <input class="form-input" type="tel" id="f-phone" placeholder="11 91234 5678" inputmode="numeric" autocomplete="tel-national" maxlength="16" aria-describedby="phone-error" required>
+              </div>
+              <p class="form-error" id="phone-error" aria-live="polite"></p>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="f-notes">Observações (opcional)</label>
+            <textarea class="form-textarea" id="f-notes" placeholder="Alguma preocupação com a pele, histórico de saúde ou dúvida..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">Reservar Minha Avaliação Gratuita</button>
+          <p class="form-note">Ao enviar, você concorda em receber confirmações de horário por e-mail e WhatsApp.</p>
+        </form>
+      </div>
+    </div>
+
+      <div id="form-success">
+        <span class="success-icon">✦</span>
+        <h3>Obrigado, <em id="success-name">linda</em>.</h3>
+        <p style="margin-top:0.75rem;">Sua solicitação de avaliação foi confirmada. Vamos entrar em contato em até 2 horas para fechar seu horário. Você também vai receber uma mensagem no WhatsApp em instantes com os detalhes do agendamento.</p>
+        <button class="btn btn-fill" style="margin-top:2rem;" onclick="closeModal()">Voltar para o site →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function toggleMobileNav() {
+    document.getElementById('mobile-nav').classList.toggle('open');
+    document.getElementById('nav-toggle').classList.toggle('open');
+    document.body.style.overflow = document.getElementById('mobile-nav').classList.contains('open') ? 'hidden' : '';
+  }
+
+  if (window.gsap && window.ScrollTrigger && !reduceMotion) {
+  gsap.registerPlugin(ScrollTrigger);
+
+  window.addEventListener('load', () => {
+    const tl = gsap.timeline({ delay: 0.15 });
+    tl.to('.hero-pill',      { opacity:1, y:0, duration:0.7, ease:'power3.out' })
+      .to('.hero-headline',  { opacity:1, y:0, duration:0.9, ease:'power3.out' }, '-=0.4')
+      .to('.hero-sub',       { opacity:1, y:0, duration:0.7, ease:'power3.out' }, '-=0.5')
+      .to('.hero-ctas',      { opacity:1, y:0, duration:0.6, ease:'power3.out' }, '-=0.4')
+      .to('.hero-stats',     { opacity:1, y:0, duration:0.6, ease:'power3.out' }, '-=0.3')
+      .to('.hero-carousel',  { opacity:1, duration:1, ease:'power2.out' }, '-=0.7')
+      .to('.hero-floating-card', { opacity:1, stagger:0.15, duration:0.6, ease:'power3.out' }, '-=0.4');
+  });
+
+  document.querySelectorAll('.reveal').forEach(el => {
+    gsap.fromTo(el, { opacity:0, y:30 }, {
+      scrollTrigger: { trigger: el, start:'top 88%', toggleActions:'play none none none' },
+      opacity:1, y:0, duration:0.9, ease:'power3.out'
+    });
+  });
+
+  document.querySelectorAll('.ritual-img, .menu-visual-break img').forEach(img => {
+    gsap.fromTo(img, { opacity:0, scale:1.08 }, {
+      scrollTrigger: { trigger: img, start:'top 90%', toggleActions:'play none none none' },
+      opacity:1, scale:1, duration:1.1, ease:'power2.out'
+    });
+  });
+
+  const heroMedia = document.querySelector('#hero .hero-carousel');
+  if (heroMedia) {
+    gsap.to(heroMedia, {
+      yPercent: 8,
+      ease: 'none',
+      scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true }
+    });
+  }
+  } else {
+    document.querySelectorAll('.hero-pill, .hero-headline, .hero-sub, .hero-ctas, .hero-stats, .hero-carousel, .hero-floating-card, .reveal').forEach(el => {
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+    });
+  }
+
+  const navbar = document.getElementById('navbar');
+  const stickyBar = document.getElementById('sticky-bar');
+  let scrollTicking = false;
+  window.addEventListener('scroll', () => {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(() => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+      stickyBar.classList.toggle('visible', window.scrollY > 600);
+      scrollTicking = false;
+    });
+  }, { passive: true });
+
+  let currentStep = 0;
+  let selectedService = '';
+
+  function openModal() {
+    document.getElementById('modal-overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    document.getElementById('modal-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  function selectService(el, name) {
+    document.querySelectorAll('.service-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedService = name;
+  }
+
+  function goToStep(n) {
+    document.getElementById(`modal-step-${currentStep}`).style.display = 'none';
+    document.getElementById(`step-ind-${currentStep}`).classList.remove('active');
+    document.getElementById(`step-lbl-${currentStep}`).classList.remove('active');
+    currentStep = n;
+    document.getElementById(`modal-step-${currentStep}`).style.display = 'block';
+    document.getElementById(`step-ind-${currentStep}`).classList.add('active');
+    document.getElementById(`step-lbl-${currentStep}`).classList.add('active');
+    for(let i=0;i<currentStep;i++) {
+      document.getElementById(`step-ind-${i}`).style.background = 'var(--terracotta-dp)';
+    }
+  }
+
+  const phoneRules = {
+    br: { label: 'Brasil', dial: '+55', min: 10, max: 11, placeholder: '11 91234 5678', pattern: /^[1-9]{2}9?\d{8}$/ },
+    us: { label: 'EUA', dial: '+1', min: 10, max: 10, placeholder: '(713) 555-0100', pattern: /^[2-9]\d{2}[2-9]\d{6}$/ },
+    es: { label: 'Espanha', dial: '+34', min: 9, max: 9, placeholder: '612 345 678', pattern: /^[6-9]\d{8}$/ },
+    uk: { label: 'Reino Unido', dial: '+44', min: 10, max: 11, placeholder: '07123 456789', pattern: /^0?[1-9]\d{9,10}$/ }
+  };
+  const countryInput = document.getElementById('f-country');
+  const phoneInput = document.getElementById('f-phone');
+  const phoneError = document.getElementById('phone-error');
+
+  function digitsOnly(value) {
+    return String(value || '').replace(/\D/g, '');
+  }
+
+  function activePhoneRule() {
+    return phoneRules[countryInput?.value] || phoneRules.br;
+  }
+
+  function formatNationalPhone(country, digits) {
+    if (country === 'us') {
+      if (digits.length <= 3) return digits;
+      if (digits.length <= 6) return `(${digits.slice(0,3)}) ${digits.slice(3)}`;
+      return `(${digits.slice(0,3)}) ${digits.slice(3,6)}-${digits.slice(6,10)}`;
+    }
+    if (country === 'br') {
+      if (digits.length <= 2) return digits;
+      const area = digits.slice(0, 2);
+      const rest = digits.slice(2);
+      if (rest.length <= 4) return `${area} ${rest}`;
+      if (rest.length <= 8) return `${area} ${rest.slice(0,4)}-${rest.slice(4)}`;
+      return `${area} ${rest.slice(0,5)}-${rest.slice(5,9)}`;
+    }
+    if (country === 'es') {
+      return [digits.slice(0,3), digits.slice(3,6), digits.slice(6,9)].filter(Boolean).join(' ');
+    }
+    return [digits.slice(0,5), digits.slice(5,8), digits.slice(8,11)].filter(Boolean).join(' ');
+  }
+
+  function canonicalPhoneDigits(country, digits) {
+    return country === 'uk' && digits.startsWith('0') ? digits.slice(1) : digits;
+  }
+
+  function updatePhoneInput() {
+    if (!countryInput || !phoneInput) return;
+    const country = countryInput.value;
+    const rule = activePhoneRule();
+    const digits = digitsOnly(phoneInput.value).slice(0, rule.max);
+    phoneInput.placeholder = rule.placeholder;
+    phoneInput.maxLength = country === 'us' ? 14 : 18;
+    phoneInput.value = formatNationalPhone(country, digits);
+  }
+
+  function setPhoneError(message) {
+    if (!phoneInput || !phoneError) return;
+    phoneInput.classList.toggle('is-invalid', Boolean(message));
+    phoneError.textContent = message || '';
+  }
+
+  function validatePhone() {
+    if (!countryInput || !phoneInput) return true;
+    const country = countryInput.value;
+    const rule = activePhoneRule();
+    const digits = digitsOnly(phoneInput.value);
+
+    if (!digits) {
+      setPhoneError(`Informe um número de telefone (${rule.label}).`);
+      return false;
+    }
+    if (digits.length < rule.min || digits.length > rule.max) {
+      const lengthText = rule.min === rule.max ? `${rule.max} dígitos` : `${rule.min} a ${rule.max} dígitos`;
+      setPhoneError(`Números do(a) ${rule.label} devem ter ${lengthText}.`);
+      return false;
+    }
+    if (!rule.pattern.test(digits)) {
+      setPhoneError(`Informe um número de telefone válido (${rule.label}).`);
+      return false;
+    }
+
+    setPhoneError('');
+    return true;
+  }
+
+  function formattedPhoneForMessage() {
+    const country = countryInput?.value || 'br';
+    const rule = activePhoneRule();
+    const digits = canonicalPhoneDigits(country, digitsOnly(phoneInput?.value));
+    return `${rule.dial} ${formatNationalPhone(country, digits)}`;
+  }
+
+  if (countryInput && phoneInput) {
+    countryInput.addEventListener('change', () => {
+      updatePhoneInput();
+      setPhoneError('');
+      phoneInput.focus();
+    });
+    phoneInput.addEventListener('input', () => {
+      updatePhoneInput();
+      if (phoneError?.textContent) validatePhone();
+    });
+    phoneInput.addEventListener('blur', validatePhone);
+    updatePhoneInput();
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    if (!validatePhone()) return;
+
+    const name  = document.getElementById('f-name').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const date  = document.getElementById('f-date').value;
+    const time  = document.getElementById('f-time').value || 'A combinar';
+    const notes = document.getElementById('f-notes').value.trim();
+    const service = selectedService || 'Avaliação Geral';
+    const preferredDate = date
+      ? new Date(`${date}T00:00:00`).toLocaleDateString('pt-BR', { day:'numeric', month:'short', year:'numeric' })
+      : 'A combinar';
+
+    document.getElementById('modal-step-2').style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+    document.getElementById('success-name').textContent = name.split(/\s+/)[0] || 'beautiful';
+
+    const message = [
+      `Olá! Meu nome é ${name}.`,
+      `Gostaria de agendar uma avaliação GRATUITA para: *${service}*`,
+      `Preferência: ${preferredDate} às ${time}`,
+      `Telefone: ${formattedPhoneForMessage()}`,
+      `E-mail: ${email}`,
+      notes ? `Observações: ${notes}` : ''
+    ].filter(Boolean).join('\n');
+
+    setTimeout(() => {
+      openWhatsApp(message);
+    }, 2000);
+  }
+
+  function openWhatsApp(msg) {
+    const phone = window.SITE_CONFIG?.whatsapp || '5527998938271';
+    const text = msg || "Olá! Encontrei o site da Essência Estética e gostaria de agendar uma avaliação gratuita.";
+    window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(text), '_blank');
+  }
+
+  function toggleFaq(el) {
+    const isOpen = el.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) el.classList.add('open');
+  }
+
+  const baImagePairs = {
+    Botox: { before: 'assets/botox-before.jpg', after: 'assets/botox-after.jpg', beforeAlt: 'Antes do tratamento com Botox', afterAlt: 'Depois do tratamento com Botox' },
+    Fillers: { before: 'assets/fillers-before.jpg', after: 'assets/fillers-after.jpg', beforeAlt: 'Antes do preenchimento', afterAlt: 'Depois do preenchimento' },
+    HydraFacial: { before: 'assets/hydrafacial-before.jpg', after: 'assets/hydrafacial-after.jpg', beforeAlt: 'Antes do HydraFacial', afterAlt: 'Depois do HydraFacial' },
+    Laser: { before: 'assets/laser-before.jpg', after: 'assets/laser-after.jpg', beforeAlt: 'Antes do tratamento a laser', afterAlt: 'Depois do tratamento a laser' }
+  };
+
+  const beforeAfterSlider = (() => {
+    const root = document.getElementById('ba-slider');
+    if (!root) return null;
+
+    const before = root.querySelector('.ba-img:not(.after)');
+    const after = root.querySelector('.ba-img.after');
+    const dividerEl = document.getElementById('ba-divider');
+    const handleEl = document.getElementById('ba-handle');
+    const state = { treatment: 'Botox', pct: 50, dragging: false };
+
+    function setPosition(pct) {
+      state.pct = Math.max(5, Math.min(95, pct));
+      if (dividerEl) dividerEl.style.left = state.pct + '%';
+      if (handleEl) handleEl.style.left = state.pct + '%';
+      if (after) after.style.clipPath = `inset(0 ${100 - state.pct}% 0 0)`;
+    }
+
+    function pctFromClientX(clientX) {
+      const rect = root.getBoundingClientRect();
+      return ((clientX - rect.left) / rect.width) * 100;
+    }
+
+    function setTreatment(treatment) {
+      const pair = baImagePairs[treatment];
+      if (!pair || !before || !after) return;
+      state.treatment = treatment;
+      root.classList.add('is-easing');
+      before.src = pair.before;
+      before.alt = pair.beforeAlt;
+      after.src = pair.after;
+      after.alt = pair.afterAlt;
+      setPosition(50);
+      setTimeout(() => root.classList.remove('is-easing'), 320);
+    }
+
+    function startDrag(e) {
+      state.dragging = true;
+      root.classList.remove('is-easing');
+      if (e.pointerId !== undefined && root.setPointerCapture) root.setPointerCapture(e.pointerId);
+      setPosition(pctFromClientX(e.clientX));
+      e.preventDefault();
+    }
+
+    function moveDrag(e) {
+      if (!state.dragging) return;
+      setPosition(pctFromClientX(e.clientX));
+      e.preventDefault();
+    }
+
+    function endDrag(e) {
+      if (!state.dragging) return;
+      state.dragging = false;
+      root.classList.add('is-easing');
+      if (e?.pointerId !== undefined && root.releasePointerCapture) {
+        try { root.releasePointerCapture(e.pointerId); } catch (_) {}
+      }
+      setTimeout(() => root.classList.remove('is-easing'), 320);
+    }
+
+    root.addEventListener('pointerdown', startDrag);
+    root.addEventListener('pointermove', moveDrag);
+    root.addEventListener('pointerup', endDrag);
+    root.addEventListener('pointercancel', endDrag);
+
+    setTreatment('Botox');
+    return { setTreatment };
+  })();
+
+  const baResults = {
+    'Botox':      ['<strong>Resultados naturais</strong> sob medida para sua estrutura facial','Tratamento concluído em <strong>menos de 45 minutos</strong>','<strong>Sem tempo de recuperação</strong> — volte às atividades na hora','Resultados visíveis em <strong>5 a 7 dias</strong>','Dura de <strong>3 a 6 meses</strong> com a técnica ideal'],
+    'Fillers':    ['Restaura o volume de <strong>lábios, maçãs do rosto e mandíbula</strong>','Ácido hialurônico para um <strong>resultado natural e suave</strong>','Inchaço leve, resolve em até <strong>48 horas</strong>','Melhora <strong>imediata</strong> e visível','Resultados duram de <strong>9 a 18 meses</strong> dependendo da área'],
+    'HydraFacial':['Limpeza profunda, esfoliação e <strong>hidratação</strong> em uma sessão','<strong>Pele visivelmente radiante</strong> já na primeira sessão','<strong>Sem tempo de recuperação</strong> — ideal até no horário de almoço','Indicado para <strong>todos os tipos e tons de pele</strong>','Resultados melhoram com <strong>sessões mensais regulares</strong>'],
+    'Laser':      ['Redução permanente de pelos após <strong>6 a 8 sessões</strong>','Seguro para <strong>todos os tons de pele</strong> com nossos lasers avançados','Sessões levam de <strong>15 a 60 minutos</strong> dependendo da área','Desconforto mínimo com <strong>tecnologia de resfriamento</strong>','<strong>Pele lisa e sem pelos</strong> nas áreas tratadas']
+  };
+
+  function switchBA(btn, treatment) {
+    if (!baImagePairs[treatment]) return;
+    document.querySelectorAll('.ba-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    beforeAfterSlider?.setTreatment(treatment);
+    const list = document.getElementById('ba-results');
+    list.innerHTML = (baResults[treatment]||[]).map(r => `<li>${r}</li>`).join('');
+  }
+
+  const dateInput = document.getElementById('f-date');
+  if (dateInput) dateInput.min = new Date().toISOString().split('T')[0];
+
+  const shufflerCards = document.querySelectorAll('.shuffler-card');
+  if (shufflerCards.length) {
+    setInterval(() => {
+      const arr = [...shufflerCards];
+      const last = arr.pop();
+      arr.unshift(last);
+      arr.forEach((card, i) => {
+        card.style.top = (i * 12) + 'px';
+        card.style.zIndex = 3 - i;
+        card.style.opacity = i === 0 ? '1' : i === 1 ? '0.6' : '0.32';
+      });
+    }, 3000);
+  }
+
+  const teleMessages = [
+    'Collagen stimulation protocol active...',
+    'RF energy calibrated to 42°C...',
+    'Hyaluronic acid depth: 3.2mm...',
+    'Treatment zone: periorbital...',
+    'Post-session serum applied...',
+  ];
+  let teleIdx = 0, teleCharIdx = 0;
+  const teleEl = document.getElementById('tele-text');
+
+  function typeTele() {
+    if (!teleEl) return;
+    const msg = teleMessages[teleIdx];
+    if (teleCharIdx < msg.length) {
+      teleEl.textContent = msg.slice(0, ++teleCharIdx);
+      setTimeout(typeTele, 42);
+    } else {
+      setTimeout(() => {
+        teleIdx = (teleIdx + 1) % teleMessages.length;
+        teleCharIdx = 0;
+        teleEl.textContent = '';
+        typeTele();
+      }, 2200);
+    }
+  }
+  typeTele();
+
+  const schedDays = document.querySelectorAll('.sched-day');
+  const schedSave = document.getElementById('sched-save');
+  const daySeq = [1, 3, 5];
+  let schedStep = 0;
+
+  function runSched() {
+    if (!schedDays.length) return;
+    schedDays.forEach(d => d.classList.remove('active','hover-state','press-state'));
+    if (schedSave) schedSave.classList.remove('highlighted');
+
+    const dayIdx = daySeq[schedStep % daySeq.length];
+    const day = schedDays[dayIdx];
+    if (!day) return;
+
+    setTimeout(() => {
+      day.classList.add('hover-state');
+      setTimeout(() => {
+        day.classList.add('press-state');
+        setTimeout(() => {
+          day.classList.remove('press-state');
+          day.classList.remove('hover-state');
+          day.classList.add('active');
+          setTimeout(() => {
+            if (schedSave) schedSave.classList.add('highlighted');
+            setTimeout(() => {
+              schedStep++;
+              runSched();
+            }, 1500);
+          }, 400);
+        }, 200);
+      }, 500);
+    }, 600);
+  }
+  setTimeout(runSched, 1000);
+</script>
+</body>
+</html>
